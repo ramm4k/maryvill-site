@@ -3431,7 +3431,7 @@ box-shadow: none !important;
       <a href="#route">Как добраться</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="btn btn-booking" href="?znms_widget_open=5639" target="_blank">Забронировать дом</a>
+    <a class="btn btn-booking" href="https://bronirui.online/marivill" target="_blank" rel="noopener">Забронировать дом</a>
   </div>
 </header>
 
@@ -3892,7 +3892,7 @@ box-shadow: none !important;
 
       <div class="faq-item">
         <h3>Как забронировать дом?</h3>
-        <p>Можно перейти в <a class="inline-booking-link" href="?znms_widget_open=5639" target="_blank">онлайн-бронирование</a>, выбрать свободные даты и подходящий дом либо написать нам в VK/Telegram.</p>
+        <p>Можно перейти в <a class="inline-booking-link" href="https://bronirui.online/marivill" target="_blank" rel="noopener">онлайн-бронирование</a>, выбрать свободные даты и подходящий дом либо написать нам в VK/Telegram.</p>
       </div>
     </div>
   </div>
@@ -3957,7 +3957,7 @@ box-shadow: none !important;
         <h3>Онлайн-бронирование</h3>
         <p>В системе бронирования можно посмотреть свободные даты, доступные дома и актуальную стоимость проживания.</p>
         <div class="contact-actions">
-          <a class="btn btn-light btn-booking-light" href="?znms_widget_open=5639" target="_blank">Проверить даты и цены</a>
+          <a class="btn btn-light btn-booking-light" href="https://bronirui.online/marivill" target="_blank" rel="noopener">Проверить даты и цены</a>
         </div>
       </div>
     </div>
@@ -4000,7 +4000,7 @@ box-shadow: none !important;
         </div>
       </div>
       <div class="ny-booking-actions">
-        <a class="ny-primary" href="?znms_widget_open=5639" target="_blank" rel="noopener">Забронировать онлайн <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="ny-primary" href="https://bronirui.online/marivill" target="_blank" rel="noopener">Забронировать онлайн <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <p class="ny-hint">В календаре укажите заезд 31 декабря и выезд 2 января, чтобы увидеть свободные дома и цены.</p>
         <div class="ny-request">
           <label for="ny-house">Запросить бронь у администратора</label>
@@ -4748,6 +4748,19 @@ function setupWinter() {
     if (event.target === dialog) dialog.close();
   });
 }
+
+// Если виджет не отрисовался, не отправляем гостя на копию главной страницы.
+function ensureBookingDestination(event) {
+  const link = event.target.closest('a.booking-link[href*="znms_category="]');
+  if (link && !document.querySelector('#znms-widget-1 > *')) {
+    const categoryUrl = link.href;
+    link.href = 'https://bronirui.online/marivill';
+    // При следующем клике виджет уже может быть доступен.
+    setTimeout(() => { link.href = categoryUrl; }, 0);
+  }
+}
+document.addEventListener('click', ensureBookingDestination, true);
+document.addEventListener('auxclick', ensureBookingDestination, true);
 
 document.addEventListener('click', (event) => {
   const actionLink = event.target.closest('a[href]');
