@@ -75,6 +75,16 @@
   gtag('config', 'G-LCP7HXJ8EJ');
 </script>
 <!-- /Google Analytics -->
+<script>
+// «Хвойная ночь». Программа остаётся доступной до конца праздника по Москве.
+const now = Date.now();
+if (now < Date.parse('2027-01-02T00:00:00+03:00')) {
+  document.documentElement.dataset.winter = 'forest';
+  if (now >= Date.parse('2026-12-31T00:00:00+03:00')) {
+    document.documentElement.classList.add('ny-stay-started');
+  }
+}
+</script>
 <style>
 
 :root {
@@ -3119,6 +3129,238 @@ section,
   font-size: 13px;
 }
 
+/* Новый год в Маривилл. Вне сезона остаётся исходная главная. */
+html:not([data-winter]) .winter, [data-winter] .hero-content { display:none; }
+/* Сохраняем встроенный календарь под зимней обложкой. */
+[data-winter] .hero { display:contents; }
+[data-winter] .hero-booking { margin:0 auto; padding:0; background:none; box-shadow:none; }
+[data-winter] .hero-booking:has(#znms-widget-1 > *) { margin:24px auto; background:var(--cream2); }
+html[data-winter] {
+  --pine:#0c3029; --ink:#fffaf0; --accent:#f1d099; --glow:#ecc688;
+  --green:#123f34; --cream:#f4eee3; --cream2:#fffbf5; --brown:#976126;
+  --heading:Georgia,"Times New Roman",serif;
+  --ny-strip:38px; --ny-nav:76px;
+  --ny-header:calc(var(--ny-strip) + var(--ny-nav) + 1px);
+  scroll-padding-top:var(--ny-header);
+}
+.ny-announcement {
+  display:flex; justify-content:center; align-items:center; gap:14px;
+  width:100%; min-height:var(--ny-strip); border:0; padding:6px 10px;
+  background:linear-gradient(95deg,#e6c18a,#fae4bb 50%,#e6c18a);
+  font:600 14px/1.25 Arial,sans-serif; color:var(--pine); cursor:pointer;
+}
+.ny-announcement svg { width:18px; height:18px; flex:none; stroke:currentColor; fill:none; stroke-width:1.7; }
+.ny-announcement span { font-weight:400; padding-left:14px; border-left:1px solid #123f345c; }
+.ny-announcement:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:3px; }
+.ny-announcement:focus-visible { outline:2px solid var(--pine); outline-offset:-4px; }
+.ny-stay-started :is(.ny-booking-actions,.ny-link) { display:none; }
+@media(max-width:530px) {
+  .ny-announcement { gap:8px; font-size:13px; }
+  .ny-announcement span { padding-left:8px; font-size:12px; }
+}
+@media(max-width:380px) {
+  .ny-announcement span { display:none; }
+}
+[data-winter] .header { top:0; background:var(--pine); border-bottom:1px solid color-mix(in srgb,var(--accent) 24%,transparent); }
+[data-winter] .header-inner, [data-winter] .nav {
+  color:var(--ink); border:0; background:none; border-radius:0; box-shadow:none; backdrop-filter:none; padding:0;
+}
+[data-winter] .header-inner { min-height:var(--ny-nav); width:min(1320px,92%); }
+[data-winter] .logo { font: bold 26px var(--heading); color:var(--ink); letter-spacing:-1px; }
+[data-winter] .logo img { width:44px; height:44px; }
+[data-winter] .nav { justify-content:center; font-size:clamp(12px,.98vw,15px); font-weight:500; gap:0; }
+[data-winter] .nav a { padding:10px clamp(7px,.74vw,13px); }
+[data-winter] .nav a:hover { background:none; box-shadow:none; color:var(--accent); }
+[data-winter] .header .btn-booking {
+  animation:none; background:none; color:var(--accent); border:1px solid; border-radius:999px !important;
+  box-shadow:none; padding:12px 20px !important; font-weight:600; flex:none;
+}
+[data-winter] .header .btn-booking:hover { background:var(--glow); color:var(--pine); }
+[data-winter] .section-title h2 { font-family:var(--heading); font-weight:normal; letter-spacing:-.025em; }
+[data-winter] .section-title > span:first-child::before { content:"✦"; margin-right:9px; }
+[data-winter] :is(.services,.contacts) { background:linear-gradient(115deg,var(--green),#0b211f); }
+[data-winter] :is(.services,.contacts) .section-title > span { color:#f5d29a; }
+[data-winter] .about { background:var(--cream2); }
+[data-winter] :is(#prices,#houses,.extras-section,.gallery) { background:linear-gradient(var(--cream),var(--cream2)); }
+[data-winter] .float-actions { visibility:hidden; }
+[data-winter] .float-actions.visible { visibility:visible; }
+.ny-cover {
+  position:relative; isolation:isolate; overflow:hidden; padding:0; margin-top:var(--ny-header);
+  min-height:clamp(580px,calc(100svh - var(--ny-header) - 110px),850px);
+  display:flex; align-items:center; color:var(--ink); background:var(--pine);
+}
+.ny-photo { position:absolute; right:0; top:0; width:62%; height:100%; object-fit:cover; object-position:50% 24%; z-index:-3; }
+.ny-cover::before {
+  content:""; position:absolute; inset:0; z-index:-2;
+  background:linear-gradient(90deg,var(--pine) 38%,transparent 70%),
+    linear-gradient(0deg,rgba(4,17,16,.72),transparent 28%);
+}
+.ny-photo[data-scene="bank"] { object-position:23% 50%; width:70%; }
+.ny-cover:has([data-scene="bank"])::before {
+  background:linear-gradient(90deg,var(--pine) 30%,transparent 71%),linear-gradient(0deg,#091b2399,transparent 32%);
+}
+.ny-photo[data-scene="lantern"] { object-position:50% 55%; width:55%; }
+.ny-cover:has([data-scene="lantern"])::before {
+  background:linear-gradient(90deg,var(--pine) 45%,transparent 69%),linear-gradient(0deg,#0a2123a6,transparent 27%);
+}
+.ny-snow { position:absolute; inset:0; overflow:hidden; z-index:-1; pointer-events:none; }
+.ny-snow i {
+  position:absolute; top:-10px; border-radius:50%; background:white;
+  animation:ny-drift linear infinite;
+}
+@keyframes ny-drift { to { transform:translate(42px,900px); } }
+.ny-stars { position:absolute; top:0; left:39%; width:clamp(120px,13vw,220px); color:var(--accent); opacity:.86; pointer-events:none; }
+.ny-inner { padding:clamp(54px,7.5svh,96px) 0; width:min(1240px,87%); }
+.ny-label, .ny-banner span {
+  display:flex; align-items:center; gap:13px; color:var(--accent);
+  font:600 clamp(11px,.92vw,14px) Arial,sans-serif; text-transform:uppercase; letter-spacing:.18em;
+}
+.ny-cover svg:not(.ny-stars), .ny-benefits svg, .ny-primary svg {
+  width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex:none;
+}
+.ny-label svg:first-child { width:29px; height:29px; }
+.ny-label::after { content:""; width:56px; height:1px; background:currentColor; opacity:.65; }
+.ny-cover h1 { margin:26px 0 32px; font:400 clamp(72px,7.5vw,116px)/.99 var(--heading); letter-spacing:-.045em; }
+.ny-cover em { color:var(--accent); }
+.ny-dates { display:flex; align-items:center; gap:12px; font-weight:600; font-size:clamp(17px,1.49vw,23px); }
+.ny-dates svg { color:var(--accent); }
+.ny-dates span { font-size:.83em; font-weight:400; }
+.ny-dates span::before { content:"·"; margin-right:12px; color:var(--accent); font-weight:bold; }
+.ny-inner p { max-width:min(450px,40vw); font-size:clamp(16px,1.3vw,19px); line-height:1.55; margin:17px 0 30px; opacity:.88; text-wrap:pretty; }
+.ny-actions, .ny-actions a, .ny-primary, .ny-controls { display:flex; align-items:center; gap:12px; }
+.ny-actions { gap:26px; flex-wrap:wrap; }
+.ny-actions a, .ny-primary { font:600 15px/1.25 Arial,sans-serif; min-height:54px; justify-content:center; }
+.ny-primary { border:none; padding:14px 24px; border-radius:999px; color:var(--pine); background:var(--glow); cursor:pointer; transition:filter .2s; }
+.ny-primary:hover { filter:brightness(1.09); }
+.ny-actions a:hover { color:var(--accent); }
+.ny-controls { position:absolute; right:max(6.5%,50% - 620px); bottom:38px; color:white; gap:9px; }
+.ny-count { font-size:14px; letter-spacing:.12em; margin-right:12px; font-variant-numeric:tabular-nums; }
+.ny-controls button, .ny-close {
+  display:grid; place-items:center; width:44px; height:44px; color:white; border-radius:50%;
+  border:1px solid #ffffffa1; background:#0b211f40; cursor:pointer;
+}
+.ny-controls button:hover,.ny-close:hover { background:#0b211faf; }
+.ny-benefits { background:var(--cream); border-bottom:1px solid #98784a32; color:var(--green); }
+.ny-benefits .container { display:grid; grid-template-columns:repeat(4,1fr); padding:32px 0; }
+.ny-benefits a { display:flex; align-items:center; justify-content:center; gap:14px; font:clamp(17px,1.45vw,23px) var(--heading); }
+.ny-benefits a+a { border-left:1px solid #98784a59; }
+.ny-benefits svg { width:44px; height:44px; color:var(--brown); stroke-width:1.45; }
+.ny-benefits a:hover { color:var(--brown); }
+.ny-link { display:inline-block; margin-top:16px; color:var(--green); background:transparent; border:0; border-bottom:1px solid; font:bold 16px/1.6 Arial,sans-serif; cursor:pointer; }
+html:has(#ny-booking[open]) { overflow:hidden; }
+#ny-booking {
+  margin:auto; padding:0; width:min(530px,94vw); max-width:none; max-height:92dvh; border:0;
+  border-radius:24px; background:var(--cream2); color:var(--green); overscroll-behavior:contain;
+}
+#ny-booking::backdrop { background:rgba(3,18,15,.75); backdrop-filter:blur(5px); }
+.ny-close { position:absolute; right:14px; top:14px; background:#071d1ab8; font:30px/1 Arial,sans-serif; }
+.ny-banner {
+  background:linear-gradient(90deg,#09251fee,#09251f55),url("assets/Баня/16.jpg") center 48%/cover;
+  color:white; padding:39px 30px 22px;
+}
+.ny-banner span { color:#ffdda9; font-size:11px; }
+.ny-banner h2 { font:normal clamp(28px,5vw,40px)/1.12 var(--heading); margin-top:9px; }
+.ny-body { padding:18px 30px; }
+.ny-stay { display:flex; align-items:center; justify-content:space-between; font-size:13px; }
+.ny-stay div:last-child { text-align:right; }
+.ny-stay time, .ny-request label { display:block; font-size:16px; font-weight:700; }
+.ny-stay span { background:var(--cream); padding:3px 12px; border-radius:24px; white-space:nowrap; }
+#ny-program, .ny-request { border-top:1px solid var(--line); margin-top:17px; padding-top:15px; }
+#ny-program { margin-bottom:20px; }
+#ny-program h3 { font:normal 24px var(--heading); margin-bottom:5px; }
+#ny-program img { display:block; width:100%; height:auto; margin-top:14px; border-radius:14px; }
+#ny-program p { color:#45564d; font-size:15px; }
+#ny-booking .ny-primary { background:var(--green); color:white; min-height:48px; }
+.ny-hint, .ny-phone { margin-top:10px; font-size:14px; text-align:center; line-height:1.45; color:#51615b; }
+.ny-request select, #ny-message { width:100%; display:block; border-radius:12px; border:1px solid var(--line); background:white; color:var(--green); font:16px Arial,sans-serif; padding:12px; margin-top:9px; }
+#ny-message { font-size:15px; font-weight:bold; text-align:center; border:1px solid var(--green); border-radius:30px; background:transparent; }
+#ny-message:hover { background:var(--cream); }
+.ny-phone a { font-weight:bold; text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:1120px) {
+  html[data-winter] { --ny-nav:66px; --ny-strip:40px; }
+  [data-winter] .header-inner { padding:8px 0 !important; }
+  [data-winter] .header .btn-booking { margin-left:auto; order:2; max-width:none; }
+  [data-winter] .mobile-menu-toggle { display:flex; order:3; color:var(--ink); border:1px solid; border-radius:999px; min-height:40px; padding:8px 13px; }
+  [data-winter] .header .nav { display:none !important; }
+  [data-winter] .header.is-menu-open .header-inner { flex-wrap:wrap !important; }
+  [data-winter] .header.is-menu-open .nav {
+    display:grid !important; grid-template-columns:1fr 1fr; flex:1 0 100%; order:4; max-height:calc(100dvh - var(--ny-header) - 12px); overflow:auto; gap:5px;
+  }
+  [data-winter] .header.is-menu-open .nav a { padding:11px; text-align:center; background:#89918b20; border-radius:10px; font-size:14px; }
+  .ny-actions { gap:16px; }
+  .ny-actions a,.ny-primary { font-size:14px; }
+  .ny-primary { padding-inline:19px; }
+  .ny-benefits a { gap:8px; }
+  .ny-benefits svg { width:36px; height:36px; }
+}
+@media(max-width:900px) {
+  .ny-benefits .container { grid-template-columns:1fr 1fr; row-gap:18px; padding:22px 0; }
+  .ny-benefits a:nth-child(3) { border-left:0; }
+  .ny-cover h1 { font-size:8.2vw; }
+  .ny-inner p { max-width:46vw; }
+  .ny-stars { width:100px; }
+  .ny-actions { align-items:flex-start; flex-direction:column; gap:4px; }
+  .ny-actions a { min-height:44px; }
+}
+@media(max-width:720px) {
+  [data-winter] .logo img { width:36px; height:36px; }
+  [data-winter] .logo span { font-size:21px !important; max-width:none; }
+  [data-winter] .header .btn-booking { padding:8px 13px !important; min-height:36px !important; font-size:0 !important; gap:0; width:auto; }
+  [data-winter] .header .btn-booking::before { font-size:13px; }
+  [data-winter] .mobile-menu-toggle { min-height:36px; font-size:12px; }
+  .ny-cover { display:block; min-height:0; --height:clamp(200px,38svh,380px); }
+  .ny-cover .ny-photo, .ny-cover .ny-photo[data-scene] { width:100%; height:calc(var(--height) + 80px); object-position:center 28%; }
+  .ny-cover .ny-photo[data-scene="bank"] { object-position:26% center; }
+  .ny-cover .ny-photo[data-scene="lantern"] { object-position:50% 49%; }
+  .ny-cover.ny-cover::before, .ny-cover.ny-cover:has([data-scene])::before {
+    background:linear-gradient(0deg,var(--pine) 15%,transparent 47%),linear-gradient(90deg,#081d1b55,transparent 48%);
+    height:calc(var(--height) + 81px);
+  }
+  .ny-inner { padding:var(--height) 0 30px; width:89%; }
+  .ny-label { font-size:10px; gap:9px; }
+  .ny-label svg:first-child { width:23px; height:23px; }
+  .ny-label::after { width:36px; }
+  .ny-cover h1 { font-size:clamp(49px,14vw,78px); margin:16px 0 22px; }
+  .ny-stars { width:82px; left:4%; color:#ffe2ac; }
+  .ny-dates { font-size:16px; gap:8px; }
+  .ny-dates span::before { margin-right:8px; }
+  .ny-inner p { font-size:15px; max-width:435px; margin:13px 0 20px; }
+  .ny-actions { align-items:stretch; }
+  .ny-actions a { min-height:46px; }
+  .ny-controls { top:calc(var(--height) - 62px); bottom:auto; right:5.5%; gap:6px; }
+  .ny-controls button { background:#071c1b8c; width:40px; height:40px; }
+  .ny-count { font-size:12px; margin-right:4px; text-shadow:0 1px 3px #000; }
+  .ny-benefits a { font-size:clamp(13px,3.65vw,18px); gap:6px; flex-direction:column; }
+  .ny-benefits svg { width:33px; height:33px; }
+  .ny-body { padding:18px; }
+  .ny-banner { padding:40px 18px 21px; }
+  .ny-stay time { font-size:clamp(12px,3.6vw,16px); }
+  .ny-stay span { padding:2px 6px; font-size:12px; }
+}
+@media(max-width:365px) {
+  [data-winter] .header .btn-booking,[data-winter] .mobile-menu-toggle { padding-inline:8px !important; }
+  [data-winter] .logo span { font-size:16px !important; }
+  [data-winter] .logo img { width:30px; height:30px; }
+  .ny-dates { font-size:14px; }
+  .ny-primary { padding-inline:12px; gap:6px; }
+}
+@media(max-width:720px) and (max-height:740px) {
+  .ny-cover { --height:clamp(175px,34svh,250px); }
+  .ny-inner p { margin:10px 0 14px; font-size:14px; line-height:1.4; }
+  .ny-cover h1 { font-size:clamp(44px,13vw,60px); margin:10px 0 16px; }
+  .ny-actions .ny-primary { min-height:48px; }
+}
+@media(min-width:721px) and (max-height:740px) {
+  .ny-cover { min-height:530px; }
+  .ny-inner { padding:44px 0 50px; }
+  .ny-cover h1 { font-size:clamp(62px,7.2vw,92px); margin:21px 0 27px; }
+  .ny-stars { width:135px; left:41%; }
+  .ny-inner p { margin:15px 0 25px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ny-snow { display:none; }
+  html[data-winter] { scroll-behavior:auto; }
+}
 
 /* Booking module (Бронируй Онлайн) in hero */
 .hero {
@@ -3159,8 +3401,14 @@ box-shadow: none !important;
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/109655399" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <header class="header">
+  <button class="winter ny-announcement" type="button" data-new-year aria-haspopup="dialog" aria-controls="ny-booking">
+    <svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#ny-flake"/></svg>
+    <strong>Новогодняя программа</strong>
+    <span>30 декабря — 1 января</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+  </button>
   <div class="container header-inner">
-    <a class="logo" href="#"><img src="assets/logo.png" alt="Маривилл"><span>Маривилл</span></a>
+    <a class="logo" href="#"><img src="assets/icon-192.png" alt=""><span>Маривилл</span></a>
     <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav"><span aria-hidden="true"></span>Меню</button>
     <nav class="nav" id="siteNav">
       <a href="#about">О нас</a>
@@ -3177,6 +3425,53 @@ box-shadow: none !important;
 </header>
 
 <main>
+<section class="winter ny-cover" aria-labelledby="ny-title">
+  <img class="ny-photo" alt="" fetchpriority="high">
+  <div class="ny-snow" aria-hidden="true"></div>
+  <svg class="ny-stars" viewBox="0 0 185 218" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+    <defs>
+      <g id="ny-star">
+        <path d="M0-34 5-6 23 0 5 6 0 34-5 6-23 0-5-6Z"/>
+        <path d="M0-34V34M-23 0H23M-14-15 14 15M14-15-14 15"/>
+        <circle r="3" fill="currentColor"/>
+      </g>
+      <g id="ny-flake">
+        <path id="ny-axis" d="M0-23V23M-6-18 0-12 6-18M-6 18 0 12 6 18"/>
+        <use href="#ny-axis" transform="rotate(60)"/><use href="#ny-axis" transform="rotate(120)"/>
+        <path d="M0-8 7-4V4L0 8-7 4V-4Z"/>
+      </g>
+    </defs>
+    <path d="M26 0V62M96 0V127M157 0V35" opacity=".65"/>
+    <use href="#ny-flake" x="26" y="85"/>
+    <use href="#ny-star" x="96" y="161"/>
+    <use href="#ny-star" transform="translate(157 56) scale(.62)"/>
+    <g fill="currentColor"><circle cx="26" cy="42" r="1.7"/><circle cx="96" cy="88" r="2"/><circle cx="96" cy="108" r="1.4"/><circle cx="157" cy="19" r="1.5"/></g>
+  </svg>
+  <div class="container ny-inner">
+    <div class="ny-label"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#ny-flake"/></svg>Гостевые дома у Волги</div>
+    <h1 id="ny-title">Новый год<br><em>в Маривилл</em></h1>
+    <div class="ny-dates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2M8 17h2"/></svg>30 декабря — 1 января <span>2 ночи</span></div>
+    <p>Встречайте 2027 год в тёплом доме у Волги. За окном тихо, на террасе горят гирлянды, а за столом все свои.</p>
+    <div class="ny-actions">
+      <button type="button" class="ny-primary" data-new-year aria-haspopup="dialog"><span>Забронировать на Новый год</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <a href="#houses">Выбрать дом <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </div>
+  <div class="ny-controls" role="group" aria-label="Зимние фотографии">
+    <span class="ny-count" aria-live="polite"></span>
+    <button type="button" aria-label="Предыдущее зимнее фото" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" aria-label="Следующее зимнее фото" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+</section>
+<div class="winter ny-benefits">
+  <div class="container">
+    <a href="#houses"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 40h42M7 40 25 6l18 34H7m7 0 11-22 11 22M19 30h12m-6 0v10M8 12l-5 9h3l-5 8h11M8 12l5 9h-3l2 4M8 29v6"/></svg>7 гостевых домов</a>
+    <a href="#bathhouse"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 23h38l-4 18H9L5 23Zm-1-5h40v5H4zM9 34h30M14 23l2 18m8-18v18m10-18-2 18M16 14c4-5-5-5 0-10m8 10c4-5-5-5 0-12m8 12c4-5-5-5 0-10"/></svg>Фурако у домов</a>
+    <a href="#bathhouse"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 40V21h31v19M3 41h40M3 21 22 8l20 13H3Zm27-8V7h6v10M31 4c-4-2-7 3-10-1M14 41V27h9v14m5-14h6v6h-6zM7 26h4m-4 5h4m-4 5h4m15 1h12"/></svg>Баня у Волги</a>
+    <a href="#route"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 32q5-5 10 0t10 0 10 0 10 0M4 39q5-5 10 0t10 0 10 0 10 0M3 25h42M6 25l7-9H9l7-11 7 11h-4l7 9M25 25l6-7h-3l6-10 6 10h-3l6 7"/></svg>Старая Пристань</a>
+  </div>
+</div>
+
 <section class="hero">
   <div class="container hero-content">
     <span class="eyebrow">Гостевые дома у Волги</span>
@@ -3191,35 +3486,7 @@ box-shadow: none !important;
   </div>
 
   <div class="hero-booking" id="booking">
-    <script src="https://widget.bronirui-online.ru/js/app.js" type="text/javascript"></script>
     <div id="znms-widget-1"></div>
-    <script>
-    window.znmsWidget.init('#znms-widget-1', {
-      moduleId: 5639,
-      index: 0,
-      widget: {
-        zindex: 2000, // Определяет порядок перекрытия элементов на странице
-        position: {
-          top: '100px',
-        },
-        mobile: {
-          absolute: false, // Абсолютное позиционирование в мобильной версии при виде отображения "У шапки сайта"
-          color: undefined, // HEX-код цвета виджета в мобильной версии
-          position: {
-            top: '100px',
-          },
-        },
-      },
-      // Настройки позиции плавающей кнопки
-      button: {
-        position: {
-          bottom: '50px',
-          left: '50px',
-          right: '50px',
-        },
-      },
-    })
-    </script>
   </div>
 </section>
 
@@ -3247,6 +3514,7 @@ box-shadow: none !important;
     <div class="section-title center">
       <span>Домики</span>
       <h2>Дома для отдыха</h2>
+      <button type="button" class="winter ny-link" data-new-year aria-haspopup="dialog">Новогодний заезд · 30 декабря — 1 января</button>
       <p>Цены указаны за двоих гостей. <span class="text-highlight">Дополнительный гость с ночёвкой — 1 000 ₽</span>, <span class="text-highlight">гость без ночёвки до 21:00 — 500 ₽</span>. <span class="text-highlight">Дети до 12 лет размещаются бесплатно</span>.</p>
     </div>
     <div class="house-mobile-showcase" id="houseMobileShowcase" aria-label="Выбор дома для мобильной и планшетной версии"></div>
@@ -3634,7 +3902,7 @@ box-shadow: none !important;
         <p>Адрес можно открыть в навигаторе и заранее построить маршрут до территории.</p>
 
         <div class="route-actions">
-          <a class="btn btn-booking" href="https://yandex.ru/maps/?ll=47.706415%2C56.136876&pt=47.706415%2C56.136876%2Cpm2rdm&z=16" target="_blank">Открыть точку Маривилл</a>
+          <a class="btn btn-booking" href="https://yandex.ru/maps/-/CPT1qB8O" target="_blank">Открыть точку Маривилл</a>
           <a class="btn btn-vk" href="https://vk.com/maryvill12" target="_blank">Уточнить маршрут в VK</a>
         </div>
       </div>
@@ -3646,7 +3914,7 @@ box-shadow: none !important;
       </div>
     </div>
 
-    <a class="map-embed map-static" href="https://yandex.ru/maps/?ll=47.706415%2C56.136876&pt=47.706415%2C56.136876%2Cpm2rdm&z=16" target="_blank" aria-label="Открыть точку Маривилл в Яндекс.Картах">
+    <a class="map-embed map-static" href="https://yandex.ru/maps/-/CPT1qB8O" target="_blank" aria-label="Открыть точку Маривилл в Яндекс.Картах">
       <img src="assets/yandex-map-maryvill.png" alt="Карта проезда до Маривилл">
       <span class="map-static-badge">Открыть точку Маривилл в Яндекс.Картах</span>
     </a>
@@ -3695,6 +3963,38 @@ box-shadow: none !important;
 <footer class="footer">
   <div class="container">© Маривилл — гостевые дома у Волги</div>
 </footer>
+
+<dialog id="ny-booking" aria-labelledby="ny-booking-title">
+  <div class="ny-sheet">
+    <button type="button" class="ny-close" aria-label="Закрыть окно программы и бронирования" autofocus>×</button>
+    <div class="ny-banner">
+      <span>Маривилл · 2027</span>
+      <h2 id="ny-booking-title">Новый год у Волги</h2>
+    </div>
+    <div class="ny-body">
+      <div class="ny-stay">
+        <div>Заезд<time datetime="2026-12-30">30 декабря 2026</time></div>
+        <span>2 ночи</span>
+        <div>Выезд<time datetime="2027-01-01">1 января 2027</time></div>
+      </div>
+      <div id="ny-program">
+        <h3>Новогодняя программа</h3>
+        <!-- Программа Нового года. Замените абзац ниже описанием или расписанием. -->
+        <p>Скоро опубликуем расписание праздника и фотографии.</p>
+      </div>
+      <div class="ny-booking-actions">
+        <a class="ny-primary" href="?znms_widget_open=5639" target="_blank" rel="noopener">Забронировать онлайн <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <p class="ny-hint">В календаре выберите 30 декабря и 1 января, чтобы увидеть свободные дома и стоимость.</p>
+        <div class="ny-request">
+          <label for="ny-house">Запросить бронь у администратора</label>
+          <select id="ny-house"><option value="">Любой свободный дом</option></select>
+          <a id="ny-message" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        </div>
+      </div>
+      <p class="ny-phone">Или позвоните <a href="tel:89603094983">8 960 309-49-83</a></p>
+    </div>
+  </div>
+</dialog>
 
 <div class="photo-modal" id="photoModal" onclick="modalBackdropClose(event)">
   <div class="photo-modal-inner">
@@ -4356,13 +4656,89 @@ function renderMobileHouseShowcase() {
 
 renderMobileHouseShowcase();
 
+function setupWinter() {
+  if (!document.documentElement.dataset.winter) return;
+  if (document.documentElement.classList.contains('ny-stay-started')) {
+    document.querySelector('.ny-actions [data-new-year] span').textContent = 'Новогодняя программа';
+  }
+
+  // Фотографии «Хвойной ночи» в порядке показа.
+  const scenes = [
+    { id:'house', src:'assets/Небольшая_галерея/03.jpg', alt:'Белый дом с гирляндой на террасе' },
+    { id:'bank', src:'assets/Баня/16.jpg', alt:'Вечерние огни у бани и заснеженная дорожка к Волге' },
+    { id:'lantern', src:'assets/Небольшая_галерея/13.jpg', alt:'Новогодний фонарь на заснеженной террасе' }
+  ];
+  const photo = document.querySelector('.ny-photo');
+  let index = 0;
+  function showPhoto(step) {
+    index = (index + step + scenes.length) % scenes.length;
+    const scene = scenes[index];
+    photo.dataset.scene = scene.id;
+    photo.src = scene.src;
+    photo.alt = scene.alt;
+    document.querySelector('.ny-count').textContent = [index + 1, scenes.length].map(n => String(n).padStart(2,'0')).join(' / ');
+  }
+  showPhoto(0);
+  document.querySelectorAll('.ny-controls button').forEach(button => {
+    button.addEventListener('click', () => showPhoto(Number(button.dataset.step)));
+  });
+
+  const cover = document.querySelector('.ny-cover');
+  const snow = cover.querySelector('.ny-snow');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < Math.min(95,innerWidth / 12); i++) {
+      const dot = document.createElement('i');
+      dot.style.width = dot.style.height = (1 + Math.random() * 3) + 'px';
+      dot.style.left = (Math.random() * 100) + '%';
+      dot.style.opacity = .18 + Math.random() * .58;
+      dot.style.animationDuration = (15 + Math.random() * 19) + 's';
+      dot.style.animationDelay = (-Math.random() * 34) + 's';
+      snow.append(dot);
+    }
+  }
+  const quickLinks = document.querySelector('.float-actions');
+  new IntersectionObserver(([entry]) => {
+    quickLinks.classList.toggle('visible', !entry.isIntersecting);
+    snow.hidden = !entry.isIntersecting;
+  }).observe(cover);
+
+  const dialog = document.getElementById('ny-booking');
+  const select = document.getElementById('ny-house');
+  document.querySelectorAll('#houses .house-card h3').forEach(title => {
+    const house = title.textContent.trim();
+    select.add(new Option(house,house));
+  });
+  function updateRequest() {
+    const house = select.value ? '«' + select.value + '» в Маривилл' : 'дом в Маривилл';
+    const text = 'Здравствуйте! Хочу забронировать ' + house + ' с 30 декабря 2026 года по 1 января 2027 года на 2 ночи. Подскажите, пожалуйста, есть ли свободные места и сколько стоит проживание?';
+    document.getElementById('ny-message').href = 'https://wa.me/79603094983?text=' + encodeURIComponent(text);
+  }
+  updateRequest();
+  select.addEventListener('change', updateRequest);
+  document.querySelectorAll('[data-new-year]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (siteHeader.classList.contains('is-menu-open')) {
+        siteHeader.classList.remove('is-menu-open');
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+      }
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      trackAnalytics(button.classList.contains('ny-announcement') ? 'open_new_year_program' : 'open_new_year_booking');
+    });
+  });
+  dialog.querySelector('.ny-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
 document.addEventListener('click', (event) => {
   const actionLink = event.target.closest('a[href]');
   if (actionLink) {
     const href = actionLink.getAttribute('href') || '';
     const context = getAnalyticsContext(actionLink);
 
-    if (href.includes('bronirui.online/marivill')) {
+    if (href.includes('bronirui.online/marivill') || href.includes('znms_widget_open=5639')) {
       trackAnalytics('click_booking', {
         link_text: actionLink.textContent.trim(),
         context
@@ -4387,7 +4763,7 @@ document.addEventListener('click', (event) => {
         link_text: actionLink.textContent.trim(),
         context
       });
-    } else if (href.includes('yandex.ru/maps/?ll=47.706415')) {
+    } else if (href.includes('yandex.ru/maps/-/CPT1qB8O')) {
       trackAnalytics('click_yandex_map', {
         link_text: actionLink.textContent.trim(),
         context
@@ -4411,6 +4787,8 @@ if (mobileMenuToggle && siteHeader) {
   });
 }
 
+
+setupWinter();
 
 const aboutPhotoImages = galleryCollection;
 (function rotateAboutPhoto(){
@@ -4444,12 +4822,41 @@ const aboutPhotoImages = galleryCollection;
 
 document.addEventListener('keydown', function(event) {
   const modalOpen = document.getElementById('photoModal').classList.contains('active');
-  if (event.key === 'Escape') closeGallery();
+  if (modalOpen && event.key === 'Escape') closeGallery();
   if (!modalOpen) return;
   if (event.key === 'ArrowLeft') changeModalPhoto(-1);
   if (event.key === 'ArrowRight') changeModalPhoto(1);
 });
 </script>
 
+<!-- Внешний календарь загружается после инициализации меню, галерей и программы. -->
+    <script src="https://widget.bronirui-online.ru/js/app.js" type="text/javascript"></script>
+    <script>
+    if (window.znmsWidget) window.znmsWidget.init('#znms-widget-1', {
+      moduleId: 5639,
+      index: 0,
+      widget: {
+        zindex: 2000, // Определяет порядок перекрытия элементов на странице
+        position: {
+          top: '100px',
+        },
+        mobile: {
+          absolute: false, // Абсолютное позиционирование в мобильной версии при виде отображения "У шапки сайта"
+          color: undefined, // HEX-код цвета виджета в мобильной версии
+          position: {
+            top: '100px',
+          },
+        },
+      },
+      // Настройки позиции плавающей кнопки
+      button: {
+        position: {
+          bottom: '50px',
+          left: '50px',
+          right: '50px',
+        },
+      },
+    })
+    </script>
 </body>
 </html>
