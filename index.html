@@ -3517,6 +3517,32 @@ html:has(#ny-album[open]) { overflow:hidden; }
   #ny-program .ny-post-info h3 { font-size:20px; }
 }
 @media(prefers-reduced-motion:reduce) { .postcard-prints button { transition:none; } }
+.ny-hero-buttons { display:grid; gap:10px; }
+.ny-actions { align-items:flex-end; }
+.ny-actions .ny-details { background:#12392f; border:1px solid var(--accent); color:var(--accent); }
+.ny-actions .ny-details:hover { background:#224b3e; }
+.ny-actions .ny-reserve:hover { color:var(--pine); }
+.ny-stay-started .ny-actions .ny-reserve { display:none; }
+.ny-controls button { background:#071c1b88; }
+.ny-controls { text-shadow:0 1px 5px #000; }
+.ny-cover .ny-photo[data-scene] { object-position:50% 49%; }
+@media(min-width:721px){
+  .ny-cover .ny-photo { width:54%; }
+  .ny-cover::before { background:linear-gradient(90deg,var(--pine) 46%,transparent 60%),linear-gradient(0deg,#061b19a6,transparent 25%); }
+  .ny-inner { padding-block:clamp(26px,4vh,58px); }
+  .ny-inner p { margin-block:13px 20px; }
+  .ny-cover h1 { margin-block:17px 22px; }
+  .ny-actions .ny-primary { min-height:49px; padding:12px 20px; }
+}
+@media(max-width:1000px){ .ny-actions { flex-direction:column; align-items:flex-start; gap:3px; } }
+@media(max-width:720px){
+  .ny-actions { align-items:stretch; }
+  .ny-cover { --height:clamp(175px,31svh,335px); }
+  .ny-cover .ny-photo[data-scene] { object-position:50% 60%; }
+  .ny-actions .ny-primary { padding:12px 10px; min-height:48px; }
+  .ny-cover h1 { margin:10px 0 14px; }
+  .ny-inner p { margin:10px 0 16px; }
+}
 </style>
 </head>
 <body>
@@ -3574,12 +3600,16 @@ html:has(#ny-album[open]) { overflow:hidden; }
     <div class="ny-dates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2M8 17h2"/></svg>31 декабря — 2 января <span>2 ночи</span></div>
     <p>Встречайте 2027 год у Волги! Вас ждут праздничная программа, подарки, вкусная уха и одна бесплатная топка фурако.</p>
     <div class="ny-actions">
-      <button type="button" class="ny-primary" data-new-year aria-haspopup="dialog"><span>Забронировать на Новый год</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <div class="ny-hero-buttons">
+        <button type="button" class="ny-primary ny-details" data-new-year aria-haspopup="dialog" aria-controls="ny-booking"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#ny-flake"/></svg>Новогодняя программа</button>
+        <a class="ny-primary ny-reserve" href="https://bronirui.online/marivill" target="_blank" rel="noopener">Забронировать на Новый год <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
       <a href="#houses">Выбрать дом <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
     </div>
   </div>
   <div class="ny-controls" role="group" aria-label="Зимние фотографии">
-    <span class="ny-count" aria-live="polite"></span>
+    <span class="ny-count"></span>
+    <button type="button" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
     <button type="button" aria-label="Предыдущее зимнее фото" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
     <button type="button" aria-label="Следующее зимнее фото" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
@@ -4833,9 +4863,7 @@ function renderMobileHouseShowcase() {
 renderMobileHouseShowcase();
 
 // Первые восемь снимков идут в порядке Glav1 — glav8.
-function setupHolidayAlbum() {
-  if (!document.documentElement.classList.contains('ny-postcards')) return;
-  const album = [
+const holidayPhotos = [
     ['glav1', 'Дед Мороз, Снегурочка и медведь у новогодней ёлки'],
     ['glav2', 'Самовар с баранками и кружки у зимней Волги'],
     ['glav3', 'Светящаяся вывеска «Маривилл» в снегу'],
@@ -4852,6 +4880,9 @@ function setupHolidayAlbum() {
     ['IMG_2463', 'Снеговик в снежной шапке'],
     ['IMG_6022', 'Новогодняя ёлка в синих огнях']
   ];
+function setupHolidayAlbum() {
+  if (!document.documentElement.classList.contains('ny-postcards')) return;
+  const album = holidayPhotos;
   const program = document.querySelector('#ny-booking');
   const preview = program.querySelector('.ny-frame');
   const viewer = document.querySelector('#ny-album');
@@ -4954,32 +4985,53 @@ const resetHolidayAlbum = setupHolidayAlbum();
 
 function setupWinter() {
   if (!document.documentElement.dataset.winter) return;
-  if (document.documentElement.classList.contains('ny-stay-started')) {
-    document.querySelector('.ny-actions [data-new-year] span').textContent = 'Новогодняя программа';
-  }
-
-  // Фотографии «Хвойной ночи» в порядке показа.
-  const scenes = [
-    { id:'house', src:'assets/Небольшая_галерея/03.jpg', alt:'Белый дом с гирляндой на террасе' },
-    { id:'bank', src:'assets/Баня/16.jpg', alt:'Вечерние огни у бани и заснеженная дорожка к Волге' },
-    { id:'lantern', src:'assets/Небольшая_галерея/13.jpg', alt:'Новогодний фонарь на заснеженной террасе' }
-  ];
-  const photo = document.querySelector('.ny-photo');
-  let index = 0;
-  function showPhoto(step) {
-    index = (index + step + scenes.length) % scenes.length;
-    const scene = scenes[index];
-    photo.dataset.scene = scene.id;
-    photo.src = scene.src;
-    photo.alt = scene.alt;
-    document.querySelector('.ny-count').textContent = [index + 1, scenes.length].map(n => String(n).padStart(2,'0')).join(' / ');
-  }
-  showPhoto(0);
-  document.querySelectorAll('.ny-controls button').forEach(button => {
-    button.addEventListener('click', () => showPhoto(Number(button.dataset.step)));
-  });
-
   const cover = document.querySelector('.ny-cover');
+  const photo = cover.querySelector('.ny-photo');
+  const controls = cover.querySelector('.ny-controls');
+  const toggle = controls.querySelector('[data-play]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const booking = document.querySelector('#ny-booking');
+  let paused = reduced.matches, visible = false, index = 0, timer;
+  let remaining = [];
+  const url = i => 'assets/Новый_год/' + holidayPhotos[i][0] + '.webp';
+  function schedule() {
+    clearTimeout(timer);
+    if (paused || !visible || document.hidden || booking.open || document.querySelector('#ny-album').open) return;
+    if (!remaining.length) remaining = holidayPhotos.map((_,i) => i).filter(i => i !== index);
+    const next = remaining[Math.floor(Math.random() * remaining.length)];
+    const preload = new Image();
+    preload.src = url(next);
+    timer = setTimeout(() => {
+      if (!preload.naturalWidth) return schedule();
+      const previous = photo.cloneNode();
+      previous.alt = '';
+      photo.after(previous);
+      showPhoto(next);
+      previous.animate([{opacity:1},{opacity:0}],{duration:reduced.matches ? 0 : 650}).finished.then(() => previous.remove());
+    },5000);
+  }
+  function showPhoto(i) {
+    index = (i + holidayPhotos.length) % holidayPhotos.length;
+    remaining = remaining.filter(n => n !== index);
+    photo.src = url(index);
+    photo.alt = holidayPhotos[index][1];
+    photo.dataset.scene = holidayPhotos[index][0];
+    controls.querySelector('.ny-count').textContent = String(index + 1).padStart(2,'0') + ' / ' + holidayPhotos.length;
+    schedule();
+  }
+  function playback() {
+    toggle.setAttribute('aria-label',paused ? 'Включить смену зимних фото' : 'Приостановить смену зимних фото');
+    toggle.querySelector('path').setAttribute('d',paused ? 'M8 5L19 12 8 19Z' : 'M9 5V19M15 5V19');
+    schedule();
+  }
+  toggle.addEventListener('click', () => { paused = !paused; playback(); });
+  controls.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => showPhoto(index + Number(button.dataset.step)));
+  });
+  document.addEventListener('visibilitychange',schedule);
+  document.querySelectorAll('dialog').forEach(el => new MutationObserver(schedule).observe(el,{attributes:true,attributeFilter:['open']}));
+  showPhoto(0);
+  playback();
   const snow = cover.querySelector('.ny-snow');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (let i = 0; i < Math.min(95,innerWidth / 12); i++) {
@@ -4996,6 +5048,8 @@ function setupWinter() {
   new IntersectionObserver(([entry]) => {
     quickLinks.classList.toggle('visible', !entry.isIntersecting);
     snow.hidden = !entry.isIntersecting;
+    visible = entry.isIntersecting;
+    schedule();
   }).observe(cover);
 
   const dialog = document.getElementById('ny-booking');
