@@ -78,6 +78,10 @@
 <script>
 // «Хвойная ночь». Программа остаётся доступной до конца праздника по Москве.
 const now = Date.now();
+// Розыгрыш продолжается после выезда новогодних гостей.
+if (now < Date.parse('2027-01-10T00:00:00+03:00')) {
+  document.documentElement.classList.add('ny-postcards');
+}
 if (now < Date.parse('2027-01-03T00:00:00+03:00')) {
   document.documentElement.dataset.winter = 'forest';
   if (now >= Date.parse('2027-01-01T00:00:00+03:00')) {
@@ -3407,6 +3411,112 @@ box-shadow: none !important;
 @media (max-width: 900px) {
 .hero-booking { --booking-pad: 6px; border-radius: 18px; }
 }
+/* Новогодний альбом и открытка */
+html:not(.ny-postcards) .postcard-section { display:none; }
+.postcard-section {
+  padding:clamp(48px,6vw,90px) 0;
+  color:#143d32;
+  background:radial-gradient(ellipse at 20% 50%,#f0e3c9,transparent 50%),#fcf7ed;
+  border-bottom:1px solid #8c693429;
+  overflow:hidden;
+}
+.postcard-section .container { display:grid; grid-template-columns:1.1fr 1fr; gap:7%; align-items:center; width:min(1130px,88%); }
+.postcard-prints { position:relative; aspect-ratio:1.36; }
+.postcard-prints button {
+  position:absolute; display:block; border:0; padding:1.6% 1.6% 3%; background:#fffdf8;
+  box-shadow:0 10px 30px #3a2b172b,0 1px 3px #47361824; cursor:zoom-in; transition:transform .25s;
+}
+.postcard-prints img { display:block; object-fit:cover; width:100%; height:100%; }
+.postcard-prints button:nth-child(1) { width:55%; height:95%; left:1%; top:3%; transform:rotate(-6deg); }
+.postcard-prints button:nth-child(2) { width:44%; height:60%; right:3%; top:-2%; transform:rotate(7deg); }
+.postcard-prints button:nth-child(3) { width:49%; height:46%; right:2%; bottom:-2%; transform:rotate(-3deg); }
+.postcard-prints button:is(:hover,:focus-visible) { transform:rotate(0deg) scale(1.045); z-index:2; }
+.postcard-copy { position:relative; }
+.postcard-copy .postmark { position:absolute; top:-35px; right:0; width:110px; color:#916330; transform:rotate(10deg); opacity:.82; }
+.postcard-kicker, .ny-edition {
+  color:#8c602e; font:700 12px/1.3 Arial,sans-serif; letter-spacing:.15em; text-transform:uppercase;
+  display:flex; gap:10px; align-items:center;
+}
+.postcard-kicker:before, .ny-edition:before { content:'✦'; font-size:18px; }
+.postcard-copy h2 { font:normal clamp(36px,4vw,58px)/1.03 Georgia,serif; letter-spacing:-.035em; margin:18px 0 20px; }
+.postcard-copy h2 em { color:#876037; }
+.postcard-copy p { font-size:clamp(16px,1.28vw,19px); color:#344f45; line-height:1.6; max-width:470px; }
+.postcard-copy button {
+  display:inline-flex; align-items:center; gap:12px; padding:13px 22px; margin-top:24px; border:0;
+  background:#123f34; border-radius:30px; color:#fffaf0; font:600 15px/1.4 Arial,sans-serif; cursor:pointer;
+}
+.postcard-copy button:hover { background:#205748; }
+.postcard-copy button svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.5; }
+html:has(#ny-album[open]) { overflow:hidden; }
+#ny-booking { width:min(1020px,95vw); max-height:94dvh; overflow:hidden; }
+.ny-sheet { display:grid; grid-template-columns:46% 54%; max-height:94dvh; }
+.ny-sheet .ny-body { min-width:0; overflow:auto; padding:30px clamp(25px,3vw,42px) 26px; overscroll-behavior:contain; }
+.ny-sheet .ny-close { z-index:3; top:12px; right:12px; color:var(--green); border:0; width:38px; height:38px; background:var(--cream); }
+.ny-sheet .ny-close:hover { background:#ebddc8; }
+.ny-sheet h2 { margin:8px 0 19px; font:normal clamp(32px,3.1vw,43px)/1.08 var(--heading); letter-spacing:-.03em; }
+.ny-sheet .ny-stay { color:#596b60; }
+.ny-sheet time { color:var(--green); }
+#ny-program { margin-bottom:18px; }
+#ny-program h3 { font:normal 24px/1.2 var(--heading); }
+#ny-program p { line-height:1.48; }
+#ny-program .ny-gift { margin:11px 0 17px; }
+.ny-post-info { position:relative; padding-left:36px; }
+.ny-post-info svg { width:26px; height:26px; position:absolute; left:0; top:2px; fill:none; stroke:#9b6b2c; stroke-width:1.5; }
+#ny-program .ny-post-info h3 { font-size:21px; }
+#ny-program .ny-post-info p { font-size:14px; }
+.ny-request summary { cursor:pointer; color:var(--green); text-align:center; font-size:15px; font-weight:600; }
+.ny-request[open] summary { margin-bottom:10px; }
+.ny-request label { font-size:14px; }
+.ny-frame { position:relative; isolation:isolate; overflow:hidden; min-width:0; background:#0b2823; color:#fff; }
+.ny-frame img { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ny-frame::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#041b1ae0,transparent 24%); pointer-events:none; }
+.ny-frame button {
+  display:grid; place-items:center; border:1px solid #fff9; padding:0; width:44px; height:44px;
+  border-radius:50%; color:white; background:#08252277; cursor:pointer; position:relative; z-index:1;
+}
+.ny-frame button:hover { background:#123b34e0; }
+.ny-frame svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.6; }
+.ny-frame .album-zoom { position:absolute; left:18px; top:18px; }
+.ny-frame img { cursor:zoom-in; touch-action:pan-y pinch-zoom; }
+.ny-frame footer { position:absolute; bottom:22px; left:24px; right:24px; display:flex; align-items:center; gap:10px; z-index:1; }
+.ny-frame output { margin-right:auto; font:600 15px/1 Arial,sans-serif; letter-spacing:.1em; font-variant-numeric:tabular-nums; text-shadow:0 1px 3px #000a; }
+#ny-album { margin:auto; padding:0; border:0; max-width:none; max-height:none; width:100%; height:100dvh; background:#031915f7; }
+#ny-album::backdrop { background:#031915ed; }
+#ny-album img { object-fit:contain; cursor:default; padding:16px 0 82px; }
+#ny-album::after { content:none; }
+#ny-album footer { left:50%; right:auto; transform:translateX(-50%); bottom:max(16px,env(safe-area-inset-bottom)); gap:24px; }
+#ny-album output { margin:0; order:1; white-space:nowrap; }
+#ny-album [data-next] { order:2; }
+#ny-album .album-close { position:absolute; top:16px; right:16px; font-size:29px; }
+@media(max-width:880px) {
+  .postcard-section .container { gap:5%; grid-template-columns:1fr 1fr; }
+  .postcard-copy .postmark { width:80px; top:-20px; }
+  .ny-sheet { grid-template-columns:43% 57%; }
+  .ny-sheet .ny-body { padding:22px 21px; }
+}
+@media(max-width:740px) {
+  .postcard-section .container { grid-template-columns:1fr; width:min(88%,480px); gap:44px; }
+  .postcard-copy .postmark { width:82px; top:-12px; }
+  .postcard-copy h2 { font-size:clamp(35px,8vw,45px); }
+  .postcard-copy p { font-size:16px; }
+  #ny-booking { width:min(94vw,500px); overflow:auto; border-radius:20px; }
+  .ny-sheet { display:block; max-height:none; }
+  .ny-sheet .ny-body { overflow:visible; padding:18px 19px 24px; }
+  .ny-sheet .ny-frame { height:clamp(214px,32dvh,345px); }
+  .ny-sheet .ny-frame img { object-position:50% 45%; }
+  .ny-sheet .ny-frame .album-zoom { left:12px; top:12px; }
+  .ny-sheet .ny-frame footer { left:16px; right:14px; bottom:12px; gap:8px; }
+  .ny-sheet .ny-frame button, .ny-sheet .ny-close { width:40px; height:40px; }
+  .ny-sheet .ny-close { background:#092820ab; color:white; border:1px solid #fff9; }
+  .ny-sheet .ny-close:hover { background:#082522ee; }
+  .ny-sheet h2 { font-size:clamp(27px,7.8vw,36px); margin:4px 0 14px; }
+  .ny-edition { font-size:10px; }
+  #ny-program { padding-top:13px; margin-top:13px; }
+  #ny-program h3 { font-size:22px; }
+  .ny-gift { font-size:14px; gap:7px; padding:9px; }
+  #ny-program .ny-post-info h3 { font-size:20px; }
+}
+@media(prefers-reduced-motion:reduce) { .postcard-prints button { transition:none; } }
 </style>
 </head>
 <body>
@@ -3498,6 +3608,30 @@ box-shadow: none !important;
 
   <div class="hero-booking" id="booking">
     <div id="znms-widget-1"></div>
+  </div>
+</section>
+
+<section class="postcard-section" id="postcard" aria-labelledby="postcard-title">
+  <div class="container">
+    <div class="postcard-prints">
+      <button type="button" data-album-index="0" aria-haspopup="dialog"><img loading="lazy" src="assets/Новый_год/glav1-small.webp" alt="Открыть фото с Дедом Морозом и Снегурочкой"></button>
+      <button type="button" data-album-index="1" aria-haspopup="dialog"><img loading="lazy" src="assets/Новый_год/glav2-small.webp" alt="Открыть фото с самоваром и баранками"></button>
+      <button type="button" data-album-index="2" aria-haspopup="dialog"><img loading="lazy" src="assets/Новый_год/glav3-small.webp" alt="Открыть фото с вывеской Маривилл в зимнем лесу"></button>
+    </div>
+    <div class="postcard-copy">
+      <svg class="postmark" viewBox="0 0 132 82" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+        <circle cx="91" cy="41" r="38"/><circle cx="91" cy="41" r="33" stroke-dasharray="1 3"/>
+        <g transform="translate(91 41)"><use href="#ny-flake"/></g>
+        <path d="M2 33q10-6 20 0t20 0 20 0M2 41q10-6 20 0t20 0 20 0M2 49q10-6 20 0t20 0 20 0"/>
+      </svg>
+      <div class="postcard-kicker">Розыгрыш приза</div>
+      <h2 id="postcard-title">Открытка<br><em>с пожеланиями</em></h2>
+      <p>Если вы отдыхаете в «Маривилл» <strong>с 1 декабря по 9 января включительно</strong>, оставьте у нас новогоднюю открытку со своими пожеланиями, чтобы участвовать в розыгрыше приза.</p>
+      <button type="button" data-album-index="0" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 18 5-4 3 3 5-6 5 5"/></svg>
+        Смотреть все 15 фото
+      </button>
+    </div>
   </div>
 </section>
 
@@ -3978,11 +4112,20 @@ box-shadow: none !important;
 <dialog id="ny-booking" aria-labelledby="ny-booking-title">
   <div class="ny-sheet">
     <button type="button" class="ny-close" aria-label="Закрыть окно программы и бронирования" autofocus>×</button>
-    <div class="ny-banner">
-      <span>Маривилл · 2027</span>
-      <h2 id="ny-booking-title">Новый год у Волги</h2>
+    <div class="ny-frame" role="group" aria-label="Новогодние фотографии">
+      <img alt="" draggable="false">
+      <button class="album-zoom" type="button" aria-label="Открыть фото на весь экран" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+      </button>
+      <footer>
+        <output aria-live="polite" aria-label="Номер фотографии"></output>
+        <button type="button" data-prev aria-label="Предыдущее фото праздника"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-next aria-label="Следующее фото праздника"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </footer>
     </div>
     <div class="ny-body">
+      <div class="ny-edition">Маривилл · 2027</div>
+      <h2 id="ny-booking-title">Новый год у Волги</h2>
       <div class="ny-stay">
         <div>Заезд<time datetime="2026-12-31">31 декабря 2026</time></div>
         <span>2 ночи</span>
@@ -3990,7 +4133,7 @@ box-shadow: none !important;
       </div>
       <div id="ny-program">
         <h3>Что входит в заезд</h3>
-        <p>Новогодняя программа, подарки и вкусная уха.</p>
+        <p>Все дома украшены к Новому году. Вас ждут праздничная программа, подарки и вкусная уха.</p>
         <div class="ny-gift">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="8" width="18" height="4" rx="1"/>
@@ -3998,19 +4141,35 @@ box-shadow: none !important;
           </svg>
           Одна топка фурако — в подарок
         </div>
+        <div class="ny-post-info">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="6" width="24" height="17" rx="3"/><path d="m3 8 11 8L25 8M3 22l8-8m6 0 8 8"/></svg>
+          <h3>Розыгрыш приза</h3>
+          <p>Отдыхаете у нас с 1 декабря по 9 января включительно? Оставьте новогоднюю открытку с пожеланиями, чтобы участвовать в розыгрыше.</p>
+        </div>
       </div>
       <div class="ny-booking-actions">
         <a class="ny-primary" href="https://bronirui.online/marivill" target="_blank" rel="noopener">Забронировать онлайн <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <p class="ny-hint">В календаре укажите заезд 31 декабря и выезд 2 января, чтобы увидеть свободные дома и цены.</p>
-        <div class="ny-request">
-          <label for="ny-house">Запросить бронь у администратора</label>
+        <details class="ny-request">
+          <summary>Запросить бронь в WhatsApp</summary>
+          <label for="ny-house">Выберите дом</label>
           <select id="ny-house"><option value="">Любой свободный дом</option></select>
           <a id="ny-message" target="_blank" rel="noopener">Написать в WhatsApp</a>
-        </div>
+        </details>
       </div>
       <p class="ny-phone">Или позвоните <a href="tel:89603094983">8 960 309-49-83</a></p>
     </div>
   </div>
+</dialog>
+
+<dialog id="ny-album" class="ny-frame" aria-label="Новый год в Маривилл">
+  <img alt="" draggable="false">
+  <button type="button" class="album-close" aria-label="Закрыть фото" autofocus>×</button>
+      <footer>
+        <output aria-live="polite" aria-label="Номер фотографии"></output>
+        <button type="button" data-prev aria-label="Предыдущее фото праздника"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-next aria-label="Следующее фото праздника"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </footer>
 </dialog>
 
 <div class="photo-modal" id="photoModal" onclick="modalBackdropClose(event)">
@@ -4673,6 +4832,126 @@ function renderMobileHouseShowcase() {
 
 renderMobileHouseShowcase();
 
+// Первые восемь снимков идут в порядке Glav1 — glav8.
+function setupHolidayAlbum() {
+  if (!document.documentElement.classList.contains('ny-postcards')) return;
+  const album = [
+    ['glav1', 'Дед Мороз, Снегурочка и медведь у новогодней ёлки'],
+    ['glav2', 'Самовар с баранками и кружки у зимней Волги'],
+    ['glav3', 'Светящаяся вывеска «Маривилл» в снегу'],
+    ['glav4', 'Два бокала в варежках на фоне заснеженного домика'],
+    ['glav5', 'Терраса домика в лучах зимнего солнца'],
+    ['glav6', 'Светящийся новогодний фонарь со снежинками'],
+    ['glav7', 'Гирлянды на окнах и ёлка в гостиной'],
+    ['glav8', 'Заснеженная арка среди деревьев'],
+    ['IMG_1157', 'Кружка на столе и нарядная ёлка'],
+    ['IMG_1593', 'Резная арка с гирляндами вечером'],
+    ['IMG_1618', 'Качели и гирлянды над снегом'],
+    ['IMG_2259', 'Зимнее солнце у домика'],
+    ['IMG_2263', 'Пар над фурако у заснеженной террасы'],
+    ['IMG_2463', 'Снеговик в снежной шапке'],
+    ['IMG_6022', 'Новогодняя ёлка в синих огнях']
+  ];
+  const program = document.querySelector('#ny-booking');
+  const preview = program.querySelector('.ny-frame');
+  const viewer = document.querySelector('#ny-album');
+  const opener = preview.querySelector('.album-zoom');
+  let index = 0;
+  let remaining = [];
+  let timer;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reducedMotion.matches;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'album-playback';
+  preview.querySelector('footer').insertBefore(toggle, preview.querySelector('[data-prev]'));
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!program.open || viewer.open || paused || document.hidden) return;
+    if (!remaining.length) remaining = album.map((_, i) => i).filter(i => i !== index);
+    const next = remaining[Math.floor(Math.random() * remaining.length)];
+    const preload = new Image();
+    preload.src = 'assets/Новый_год/' + album[next][0] + '-small.webp';
+    timer = setTimeout(() => {
+      if (!preload.naturalWidth) return schedule();
+      const previous = preview.querySelector('img').cloneNode();
+      previous.alt = '';
+      previous.style.pointerEvents = 'none';
+      preview.querySelector('img').after(previous);
+      show(preview, next);
+      previous.animate([{opacity:1},{opacity:0}], {duration:reducedMotion.matches ? 0 : 650}).finished.then(() => previous.remove());
+    }, 5000);
+  }
+  function updatePlayback() {
+    toggle.setAttribute('aria-label', paused ? 'Включить смену фото' : 'Приостановить смену фото');
+    toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+      (paused ? 'M8 5L19 12 8 19Z' : 'M9 5V19M15 5V19') + '"/></svg>';
+    preview.querySelector('output').setAttribute('aria-live', paused ? 'polite' : 'off');
+    schedule();
+  }
+  toggle.addEventListener('click', () => { paused = !paused; updatePlayback(); });
+  program.addEventListener('close', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  updatePlayback();
+
+  function show(frame, next) {
+    index = (next + album.length) % album.length;
+    remaining = remaining.filter(i => i !== index);
+    if (frame === preview) schedule();
+    const [file, caption] = album[index];
+    const image = frame.querySelector('img');
+    image.alt = caption;
+    image.src = 'assets/Новый_год/' + file + (frame === viewer ? '.webp' : '-small.webp');
+    frame.querySelector('output').textContent = String(index + 1).padStart(2,'0') + ' / ' + album.length;
+  }
+  function openAlbum(start) {
+    show(viewer, start);
+    viewer.showModal();
+    schedule();
+  }
+  for (const frame of [preview,viewer]) {
+    const move = step => show(frame, index + step);
+    frame.querySelector('[data-prev]').addEventListener('click', () => move(-1));
+    frame.querySelector('[data-next]').addEventListener('click', () => move(1));
+    const photo = frame.querySelector('img');
+    let start;
+    let swiped = false;
+    photo.addEventListener('touchstart', e => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+      swiped = false;
+    }, {passive:true});
+    photo.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        swiped = true;
+        move(dx < 0 ? 1 : -1);
+      }
+    }, {passive:true});
+    if (frame === preview) {
+      photo.addEventListener('click', () => { if (!swiped) openAlbum(index); });
+    }
+    frame.closest('dialog').addEventListener('keydown', event => {
+      if (event.target.closest('select, input, textarea')) return;
+      if (event.key === 'ArrowLeft') move(-1);
+      if (event.key === 'ArrowRight') move(1);
+    });
+  }
+  opener.addEventListener('click', () => openAlbum(index));
+  viewer.querySelector('.album-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => {
+    if (program.open) show(preview,index);
+  });
+  document.querySelectorAll('[data-album-index]').forEach(button => {
+    button.addEventListener('click', () => openAlbum(Number(button.dataset.albumIndex)));
+  });
+  return () => { remaining = []; show(preview,0); };
+}
+const resetHolidayAlbum = setupHolidayAlbum();
+
 function setupWinter() {
   if (!document.documentElement.dataset.winter) return;
   if (document.documentElement.classList.contains('ny-stay-started')) {
@@ -4738,8 +5017,11 @@ function setupWinter() {
         siteHeader.classList.remove('is-menu-open');
         mobileMenuToggle.setAttribute('aria-expanded', 'false');
       }
+      dialog.querySelector('details').open = false;
       dialog.showModal();
+      resetHolidayAlbum();
       dialog.scrollTop = 0;
+      dialog.querySelector('.ny-body').scrollTop = 0;
       trackAnalytics(button.classList.contains('ny-announcement') ? 'open_new_year_program' : 'open_new_year_booking');
     });
   });
@@ -4819,6 +5101,9 @@ if (mobileMenuToggle && siteHeader) {
 
 
 setupWinter();
+if (location.hash === '#program' && document.documentElement.dataset.winter) {
+  document.querySelector('.ny-announcement').click();
+}
 
 const aboutPhotoImages = galleryCollection;
 (function rotateAboutPhoto(){
