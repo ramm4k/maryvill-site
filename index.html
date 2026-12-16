@@ -78,9 +78,9 @@
 <script>
 // «Хвойная ночь». Программа остаётся доступной до конца праздника по Москве.
 const now = Date.now();
-if (now < Date.parse('2027-01-02T00:00:00+03:00')) {
+if (now < Date.parse('2027-01-03T00:00:00+03:00')) {
   document.documentElement.dataset.winter = 'forest';
-  if (now >= Date.parse('2026-12-31T00:00:00+03:00')) {
+  if (now >= Date.parse('2027-01-01T00:00:00+03:00')) {
     document.documentElement.classList.add('ny-stay-started');
   }
 }
@@ -3270,6 +3270,17 @@ html:has(#ny-booking[open]) { overflow:hidden; }
 #ny-program h3 { font:normal 24px var(--heading); margin-bottom:5px; }
 #ny-program img { display:block; width:100%; height:auto; margin-top:14px; border-radius:14px; }
 #ny-program p { color:#45564d; font-size:15px; }
+.ny-gift {
+  display:flex; align-items:center; gap:10px; margin-top:12px; padding:10px 13px;
+  background:#f8ecd5; color:#664518; border-radius:12px; font:bold 15px/1.35 Arial,sans-serif;
+}
+.ny-gift svg { flex:none; width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; }
+@media(max-height:760px) {
+  #ny-booking .ny-banner { padding-block:20px 14px; }
+  #ny-booking .ny-body { padding-block:12px; }
+  #ny-program, .ny-request { margin-top:12px; padding-top:10px; }
+  #ny-program { margin-bottom:14px; }
+}
 #ny-booking .ny-primary { background:var(--green); color:white; min-height:48px; }
 .ny-hint, .ny-phone { margin-top:10px; font-size:14px; text-align:center; line-height:1.45; color:#51615b; }
 .ny-request select, #ny-message { width:100%; display:block; border-radius:12px; border:1px solid var(--line); background:white; color:var(--green); font:16px Arial,sans-serif; padding:12px; margin-top:9px; }
@@ -3404,7 +3415,7 @@ box-shadow: none !important;
   <button class="winter ny-announcement" type="button" data-new-year aria-haspopup="dialog" aria-controls="ny-booking">
     <svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#ny-flake"/></svg>
     <strong>Новогодняя программа</strong>
-    <span>30 декабря — 1 января</span>
+    <span>31 декабря — 2 января</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
   </button>
   <div class="container header-inner">
@@ -3450,8 +3461,8 @@ box-shadow: none !important;
   <div class="container ny-inner">
     <div class="ny-label"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#ny-flake"/></svg>Гостевые дома у Волги</div>
     <h1 id="ny-title">Новый год<br><em>в Маривилл</em></h1>
-    <div class="ny-dates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2M8 17h2"/></svg>30 декабря — 1 января <span>2 ночи</span></div>
-    <p>Встречайте 2027 год в тёплом доме у Волги. За окном тихо, на террасе горят гирлянды, а за столом все свои.</p>
+    <div class="ny-dates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2M8 17h2"/></svg>31 декабря — 2 января <span>2 ночи</span></div>
+    <p>Встречайте 2027 год у Волги! Вас ждут праздничная программа, подарки, вкусная уха и одна бесплатная топка фурако.</p>
     <div class="ny-actions">
       <button type="button" class="ny-primary" data-new-year aria-haspopup="dialog"><span>Забронировать на Новый год</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
       <a href="#houses">Выбрать дом <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
@@ -3514,7 +3525,7 @@ box-shadow: none !important;
     <div class="section-title center">
       <span>Домики</span>
       <h2>Дома для отдыха</h2>
-      <button type="button" class="winter ny-link" data-new-year aria-haspopup="dialog">Новогодний заезд · 30 декабря — 1 января</button>
+      <button type="button" class="winter ny-link" data-new-year aria-haspopup="dialog">Новогодний заезд · 31 декабря — 2 января</button>
       <p>Цены указаны за двоих гостей. <span class="text-highlight">Дополнительный гость с ночёвкой — 1 000 ₽</span>, <span class="text-highlight">гость без ночёвки до 21:00 — 500 ₽</span>. <span class="text-highlight">Дети до 12 лет размещаются бесплатно</span>.</p>
     </div>
     <div class="house-mobile-showcase" id="houseMobileShowcase" aria-label="Выбор дома для мобильной и планшетной версии"></div>
@@ -3973,18 +3984,24 @@ box-shadow: none !important;
     </div>
     <div class="ny-body">
       <div class="ny-stay">
-        <div>Заезд<time datetime="2026-12-30">30 декабря 2026</time></div>
+        <div>Заезд<time datetime="2026-12-31">31 декабря 2026</time></div>
         <span>2 ночи</span>
-        <div>Выезд<time datetime="2027-01-01">1 января 2027</time></div>
+        <div>Выезд<time datetime="2027-01-02">2 января 2027</time></div>
       </div>
       <div id="ny-program">
-        <h3>Новогодняя программа</h3>
-        <!-- Программа Нового года. Замените абзац ниже описанием или расписанием. -->
-        <p>Скоро опубликуем расписание праздника и фотографии.</p>
+        <h3>Что входит в заезд</h3>
+        <p>Новогодняя программа, подарки и вкусная уха.</p>
+        <div class="ny-gift">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="8" width="18" height="4" rx="1"/>
+            <path d="M5 12v9h14v-9M12 8v13M12 8C2 8 5 1 9 4c2 1 3 4 3 4Zm0 0c10 0 7-7 3-4-2 1-3 4-3 4Z"/>
+          </svg>
+          Одна топка фурако — в подарок
+        </div>
       </div>
       <div class="ny-booking-actions">
         <a class="ny-primary" href="?znms_widget_open=5639" target="_blank" rel="noopener">Забронировать онлайн <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <p class="ny-hint">В календаре выберите 30 декабря и 1 января, чтобы увидеть свободные дома и стоимость.</p>
+        <p class="ny-hint">В календаре укажите заезд 31 декабря и выезд 2 января, чтобы увидеть свободные дома и цены.</p>
         <div class="ny-request">
           <label for="ny-house">Запросить бронь у администратора</label>
           <select id="ny-house"><option value="">Любой свободный дом</option></select>
@@ -4710,7 +4727,7 @@ function setupWinter() {
   });
   function updateRequest() {
     const house = select.value ? '«' + select.value + '» в Маривилл' : 'дом в Маривилл';
-    const text = 'Здравствуйте! Хочу забронировать ' + house + ' с 30 декабря 2026 года по 1 января 2027 года на 2 ночи. Подскажите, пожалуйста, есть ли свободные места и сколько стоит проживание?';
+    const text = 'Здравствуйте! Хочу забронировать ' + house + ' с 31 декабря 2026 года по 2 января 2027 года на 2 ночи. Подскажите, пожалуйста, есть ли свободные места и сколько стоит проживание?';
     document.getElementById('ny-message').href = 'https://wa.me/79603094983?text=' + encodeURIComponent(text);
   }
   updateRequest();
