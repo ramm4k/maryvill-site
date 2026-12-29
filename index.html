@@ -4111,7 +4111,7 @@ html:has(#ny-album[open]) { overflow:hidden; }
         <p><b>Телефон / Telegram / WhatsApp:</b> 8 960 309-49-83</p>
         <div class="contact-actions">
           <a class="btn btn-vk" href="https://vk.com/maryvill12" target="_blank">VK</a>
-          <a class="btn btn-tg" href="tel:89603094983">Telegram</a>
+          <a class="btn btn-tg" href="https://t.me/maryvill_admin" target="_blank" rel="noopener">Telegram</a>
           <a class="btn btn-wa" href="https://wa.me/79603094983" target="_blank">WhatsApp</a>
           <a class="btn btn-instagram" href="https://www.instagram.com/mary_vill12?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" target="_blank">Instagram*</a>
         </div>
@@ -4131,7 +4131,7 @@ html:has(#ny-album[open]) { overflow:hidden; }
 
 <div class="float-actions" aria-label="Быстрые ссылки связи">
   <a class="vk" href="https://vk.com/maryvill12" target="_blank" title="VK">VK</a>
-  <a class="tg" href="tel:89603094983" title="Telegram">TG</a>
+  <a class="tg" href="https://t.me/maryvill_admin" target="_blank" rel="noopener" title="Telegram">TG</a>
   <a class="ig" href="https://www.instagram.com/mary_vill12?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram*">IG</a>
 </div>
 
@@ -5119,8 +5119,13 @@ document.addEventListener('click', (event) => {
         link_text: actionLink.textContent.trim(),
         context
       });
+    } else if (href === 'https://t.me/maryvill_admin') {
+      trackAnalytics('click_telegram', {
+        link_text: actionLink.textContent.trim(),
+        context: actionLink.closest('.float-actions') ? 'Плавающее меню' : context
+      });
     } else if (href === 'tel:89603094983') {
-      trackAnalytics('click_phone_or_telegram', {
+      trackAnalytics('click_phone', {
         link_text: actionLink.textContent.trim(),
         context
       });
