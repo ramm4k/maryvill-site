@@ -3543,6 +3543,61 @@ html:has(#ny-album[open]) { overflow:hidden; }
   .ny-cover h1 { margin:10px 0 14px; }
   .ny-inner p { margin:10px 0 16px; }
 }
+
+#route { background:#f6f0e5; color:#123e33; padding:clamp(42px,6vw,88px) 0; font:16px/1.55 Arial,sans-serif; }
+#route .route-layout { width:min(1180px,90%); margin:auto; }
+#route h2 { margin:0; font:normal clamp(43px,5vw,73px)/1.02 Georgia,serif; letter-spacing:-.042em; }
+#route .copy { background:none; border:0; padding:6px 0; color:inherit; cursor:pointer; }
+#route em { color:#906334 }
+#route svg { width:21px; height:21px; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none }
+#route a, #route button, #route .label, #route .contact, #route .tools { display:inline-flex; align-items:center; gap:10px }
+#route .label { color:#94632e; letter-spacing:.16em; text-transform:uppercase; font:bold 12px Arial; margin-bottom:22px }
+#route .label:before { content:"✦"; font:22px Georgia }
+#route .address { margin:24px 0 27px; line-height:1.65; max-width:415px; color:#425c52 }
+#route .address b { display:block; font-size:19px; color:#153f33; margin-bottom:4px }
+#route .go { border-radius:40px; padding:16px 24px; background:#133f34; color:#fff9eb; font-weight:bold; font-size:15px; justify-content:center }
+#route .go:hover { background:#245846 }
+#route .tools { gap:18px; flex-wrap:wrap }
+#route .copy, #route .contact a { font-size:14px; font-weight:bold }
+#route .copy:hover, #route .contact a:hover { text-decoration:underline }
+#route .contact { display:flex; flex-wrap:wrap; gap:18px; margin-top:29px; padding-top:21px; border-top:1px solid #897d5c44 }
+#route .contact a { gap:7px }
+#route .contact svg, #route .copy svg { width:18px; height:18px }
+#route .route-layout { display:grid; grid-template-columns: .87fr 1.13fr; gap:4.5%; align-items:center }
+#route .map { width:100%; position:relative; display:block; isolation:isolate; overflow:hidden; background:#deedcd; border-radius:28px; aspect-ratio:1090/812 }
+#route .map>img { display:block; width:100%; height:auto; filter:saturate(.67) sepia(.11) }
+#route .pin { position:absolute; left:47.55%; bottom:49%; transform:translateX(-50%); background:#fffcf4; display:flex; align-items:center; padding:7px 18px 7px 7px; gap:12px; box-shadow:0 6px 24px #18362a35; border-radius:15px; font:23px Georgia; transition:bottom .3s }
+#route .pin img { width:64px; height:60px; border-radius:10px; object-fit:cover }
+#route .pin:after { position:absolute; bottom:-8px; left:calc(50% - 9px); width:18px; height:18px; background:inherit; transform:rotate(45deg); content:'' }
+#route .pin small { display:block; font:12px Arial; color:#766449; margin-top:3px; white-space:nowrap }
+#route .map:hover .pin { bottom:51% }
+#route .expand { position:absolute; right:16px; top:16px; background:#fffdf4; padding:11px; border-radius:50%; display:grid }
+#route .route-layout .contact { gap:24px }
+#route .map .river { position:absolute; bottom:15%; left:20%; color:#2b6682; font:italic clamp(17px,2vw,28px) Georgia; letter-spacing:.16em; transform:rotate(12deg) }
+
+#route .route-layout .tools { display:flex;  gap:10px;  }
+#route .route-layout .tools .go {  padding:13px 17px;   }
+#route .route-layout .tools .gis {  background:transparent;  color:#143f34;  box-shadow:inset 0 0 0 1px #799284;   }
+#route .route-layout .tools .gis:hover {  background:#e3eade;   }
+#route .route-layout .tools .copy {  flex-basis:100%;  margin-top:4px;   }
+
+
+@media(max-width:760px){
+  #route .route-layout { display:flex; flex-direction:column; align-items:stretch; gap:0; }
+  #route article { display:contents; }
+  #route .label { margin-bottom:10px; }
+  #route h2 { font-size:clamp(41px,10vw,54px); }
+  #route h2 br { display:none; }
+  #route .map { order:1; margin-top:20px; border-radius:19px; }
+  #route .address { order:2; margin:18px 0; font-size:14px; }
+  #route .tools { order:3; }
+  #route .go { width:100%; }
+  #route .copy { justify-content:center; }
+  #route .contact { order:4; justify-content:center; gap:14px; }
+  #route .pin { font-size:17px; padding:5px 10px 5px 5px; gap:8px; }
+  #route .pin img { width:40px; height:39px; }
+  #route .pin small { font-size:10px; }
+}
 </style>
 </head>
 <body>
@@ -4062,38 +4117,54 @@ html:has(#ny-album[open]) { overflow:hidden; }
   </div>
 </section>
 
-<section id="route" class="route-section">
-  <div class="container route-grid">
-    <div>
-      <div class="section-title">
-        <span>Как добраться</span>
-        <h2>Как добраться до гостевых домов Маривилл</h2>
-        <p>Гостевые дома находятся на территории Старая Пристань. Перед поездкой рекомендуем открыть маршрут в Яндекс.Картах и уточнить детали заезда при бронировании.</p>
-      </div>
-
-      <div class="route-card">
-        <h3>Адрес и ориентир</h3>
-        <p><strong>Республика Марий Эл, Звениговский район, Кокшамарское сельское поселение, территория Старая Пристань</strong></p>
-        <p>Адрес можно открыть в навигаторе и заранее построить маршрут до территории.</p>
-
-        <div class="route-actions">
-          <a class="btn btn-booking" href="https://yandex.ru/maps/-/CPT1qB8O" target="_blank">Открыть точку Маривилл</a>
-          <a class="btn btn-vk" href="https://vk.com/maryvill12" target="_blank">Уточнить маршрут в VK</a>
-        </div>
-      </div>
-
-      <div class="route-tips">
-        <div><strong>Перед выездом</strong><p>Уточните время заезда и свободный дом.</p></div>
-        <div><strong>Навигатор</strong><p>Заранее постройте маршрут и сохраните его.</p></div>
-        <div><strong>Связь</strong><p>Если возникнут вопросы по дороге — напишите нам.</p></div>
-      </div>
-    </div>
-
-    <a class="map-embed map-static" href="https://yandex.ru/maps/-/CPT1qB8O" target="_blank" aria-label="Открыть точку Маривилл в Яндекс.Картах">
-      <img src="assets/yandex-map-maryvill.png" alt="Карта проезда до Маривилл">
-      <span class="map-static-badge">Открыть точку Маривилл в Яндекс.Картах</span>
-    </a>
-  </div>
+<section id="route" aria-labelledby="route-heading">
+  <div class="route-layout">
+<article>
+<div class="label">Гостевые дома у Волги</div>
+<h2 id="route-heading">Как добраться<br> <em>до Маривилл</em>
+</h2>
+<p class="address">
+<b>Территория Старая Пристань</b>Республика Марий Эл, Звениговский район, Кокшамарское сельское поселение</p>
+<div class="tools">
+<a class="go" href="https://yandex.ru/maps/-/CPT1qB8O" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 10 21 3 14 21l-3-8Z"/>
+</svg>Открыть в Яндекс Картах</a>
+<a class="go gis" href="https://go.2gis.com/H7Prb" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+<button class="copy">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M8 8h12v13H8zM4 16V3h11"/>
+</svg>
+<span aria-live="polite">Скопировать адрес</span>
+</button>
+</div>
+<div class="contact">
+<a href="https://t.me/maryvill_admin" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M2 11 22 3l-4 18-7-5 6-7-9 6Z"/>
+</svg>Telegram</a>
+<a href="https://vk.com/maryvill12" target="_blank" rel="noopener">VK</a>
+<a href="tel:89603094983">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 3h5l1 5-3 2q2 5 7 7l2-3 5 1v5Q6 23 3 5Z"/>
+</svg>8 960 309-49-83</a>
+</div>
+</article>
+<a class="map" href="https://yandex.ru/maps/-/CPT1qB8O" target="_blank" rel="noopener" aria-label="Открыть Маривилл в Яндекс Картах">
+<img src="assets/yandex-map-maryvill.png" alt="Старая Пристань на карте">
+<span class="pin">
+<img src="assets/Новый_год/glav5-small.webp" alt="">
+<span>Маривилл<small>Гостевые дома</small>
+</span>
+</span>
+<span class="river">Волга</span>
+<span class="expand">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M5 19 19 5M5 5h14v14"/>
+</svg>
+</span>
+</a>
+</div>
 </section>
 
 
@@ -4982,6 +5053,18 @@ function setupHolidayAlbum() {
   return () => { remaining = []; show(preview,0); };
 }
 const resetHolidayAlbum = setupHolidayAlbum();
+
+document.querySelector('#route .copy').addEventListener('click', async event => {
+  const label = event.currentTarget.querySelector('span');
+  const address = 'Республика Марий Эл, Звениговский район, Кокшамарское сельское поселение, территория Старая Пристань';
+  try {
+    await navigator.clipboard.writeText(address);
+    label.textContent = 'Адрес скопирован';
+    setTimeout(() => { label.textContent = 'Скопировать адрес'; }, 2000);
+  } catch {
+    window.prompt('Скопируйте адрес', address);
+  }
+});
 
 function setupWinter() {
   if (!document.documentElement.dataset.winter) return;
